@@ -1,0 +1,48 @@
+
+  /* ---------- Jogo Completo (Game Stats) ---------- */
+  .sc-big-btn.neutral{border-color:var(--line);}
+  .sc-big-btn.neutral:hover{background:var(--bg-elev-2);border-color:var(--text-dim);}
+  .sc-big-btn.tipin{border-color:var(--teal);}
+  .sc-big-btn.tipin:hover{background:rgba(42,179,166,.15);}
+  .gs-close-link{margin-top:6px;text-align:center;}
+  .gs-event-del{background:none;border:none;color:var(--text-dim);font-size:13px;flex:0 0 auto;padding:0 2px;}
+  .gs-event-del:hover{color:var(--red);}
+  .gs-empty-log{font-size:11.5px;color:var(--text-dim);}
+  .sc-clock-row{display:flex;align-items:center;gap:6px;margin:6px 0;}
+  .sc-clock-row #gs-clock-display{width:66px;text-align:center;font-weight:700;font-size:14px;margin-top:0;}
+  .sc-clock-row #gs-clock-minutes{width:44px;margin-top:0;}
+  .sc-clock-row #gs-clock-toggle{font-size:14px;padding:4px 10px;}
+  .gs-lineup{margin:6px 0;}
+  .gs-lineup-row{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:4px;border:1px dashed var(--line);border-radius:7px;}
+  .gs-chip{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;background:var(--bg-elev-2);cursor:pointer;font-weight:600;}
+  .gs-chip.on{border-color:var(--teal);}
+  .gs-chip.pending{outline:2px solid var(--red);}
+  .gs-chip.bench{opacity:.75;}
+  .gs-lineup-empty{font-size:11px;color:var(--text-dim);padding:4px;}
+  .gs-oncourt-list{display:flex;flex-direction:column;gap:4px;}
+  .gs-oncourt-list .gs-roster-btn{width:100%;text-align:left;}
+  .gs-roster-btn.on{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);}
+  .gs-roster-btn.bench{opacity:.75;}
+  .gs-roster-btn.pending{outline:2px solid var(--red);}
+  .gs-edit-form{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;}
+  .gs-ef-row{display:flex;align-items:center;gap:6px;font-size:11px;min-width:0;}
+  .gs-ef-row span{flex:0 0 78px;color:var(--text-dim);}
+  .gs-ef-row select, .gs-ef-row input{flex:1;width:auto;min-width:0;margin-top:0;box-sizing:border-box;}
+  .gs-ef-actions{display:flex;gap:6px;margin-top:2px;}
+  .sc-team-abbr-input{flex:0 0 78px;min-width:0;background:var(--bg-elev-2);border:1px solid var(--line);color:var(--text);font-size:12.5px;font-weight:700;padding:6px 8px;border-radius:6px;outline:none;text-align:center;text-transform:uppercase;letter-spacing:.05em;}
+  .sc-team-abbr-input:focus{border-color:var(--amber);}
+  .sc-team-name-input:disabled, .sc-team-abbr-input:disabled{opacity:.6;cursor:not-allowed;}
+  .gs-start-gate{background:var(--bg-elev-2);border:1px solid var(--line);border-radius:8px;padding:12px;}
+  .gs-setup-issues{margin:8px 0 0;padding-left:18px;font-size:11.5px;color:var(--text-dim);}
+  .gs-setup-issues li{margin-bottom:3px;}
+  .gs-event-log{display:flex;flex-direction:column;gap:4px;}
+  #gs-event-list-wrap{overflow-y:auto;flex:1;min-height:0;}
+  #gs-event-list-wrap.hidden{display:none;}
+  #sc-event-list-wrap{overflow-y:auto;flex:1;min-height:0;}
+  #sc-event-list-wrap.hidden{display:none;}
+  .gs-event-card{background:var(--bg-elev-2);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:context-menu;}
+  .gs-event-card.team-a{border-left:3px solid var(--team-a-color);}
+  .gs-event-card.team-b{border-left:3px solid var(--team-b-color);}
+  .gs-event-line{font-size:11.5px;line-height:1.6;font-family:ui-monospace,"SF Mono",Consolas,monospace;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .gs-event-card .gs-event-line:not(:first-child){color:var(--text-dim);}
+  .gs-context-menu{position:fixed;z-index:200;background:var(--bg-elev-2);border:1px solid var(--line);border-radius:8px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);width:260px;box-sizing:border-box;}

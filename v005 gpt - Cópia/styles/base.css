@@ -1,0 +1,26 @@
+  :root{
+    --bg: #12151a;
+    --bg-elev: #191d24;
+    --bg-elev-2: #20252d;
+    --line: #2a2f38;
+    --text: #e9ecf1;
+    --text-dim: #8a92a1;
+    --amber: #e8832a;
+    --amber-dim: #6b4420;
+    --teal: #2ab3a6;
+    --team-a-color: #e8832a;
+    --team-b-color: #2ab3a6;
+    --red: #d94f4f;
+    --mono: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);height:100%;}
+  body{
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 119px, rgba(255,255,255,0.015) 120px),
+      repeating-linear-gradient(90deg, transparent, transparent 119px, rgba(255,255,255,0.015) 120px);
+  }
+  button{font-family:var(--sans);cursor:pointer;}
+  input,select,textarea{font-family:var(--sans);}
+  ::selection{background:var(--amber-dim);}

@@ -1,0 +1,165 @@
+<div id="module-gamestats" style="display:none;">
+    <div class="sc-toolbar">
+      <span class="mini-label">Ficha</span>
+      <select id="gs-session-select" class="filter-select" style="width:auto;margin-top:0;"></select>
+      <button class="pill-btn" id="gs-new-session">+ Nova ficha</button>
+      <button class="pill-btn" id="gs-rename-session">Renomear</button>
+      <button class="pill-btn" id="gs-delete-session">Apagar</button>
+      <button class="pill-btn" id="gs-export-session" style="margin-left:auto;">⭳ Exportar ficha</button>
+    </div>
+
+    <div class="sc-workspace">
+      <div class="sc-video-block">
+        <div class="load-bar" style="margin-bottom:8px;">
+          <div class="seg-toggle" id="source-toggle-vgs">
+            <button class="active" data-src="local">Ficheiro local</button>
+            <button data-src="youtube">YouTube</button>
+          </div>
+          <input type="file" id="local-file-input-vgs" accept="video/*" style="display:none">
+          <button class="pill-btn" id="btn-pick-local-vgs">Escolher vídeo…</button>
+          <input type="text" id="yt-url-input-vgs" placeholder="Cola aqui o link do YouTube…" style="display:none">
+          <button class="pill-btn primary" id="btn-load-yt-vgs" style="display:none">Carregar</button>
+        </div>
+        <div class="sc-video-col" id="gs-video-col">
+          <div class="video-col" id="video-col-vgs">
+            <div class="video-shell" id="video-shell-vgs">
+              <video id="local-video-vgs" style="display:none" playsinline></video>
+              <div id="yt-player-vgs" style="display:none"></div>
+              <div class="video-empty" id="video-empty-vgs">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg>
+                <div>Carrega um vídeo local ou cola um link do YouTube para começares</div>
+              </div>
+            </div>
+            <div class="resize-handle video-handle" id="video-resize-handle-vgs" title="Arrasta para ajustar o tamanho do vídeo"></div>
+            <div class="transport">
+              <button class="icon-btn" id="btn-playpause-vgs">▶</button>
+              <div class="seekbar" id="seekbar-vgs"><div class="fill" id="seek-fill-vgs"></div></div>
+              <div class="timecode"><b id="tc-current-vgs">00:00</b> / <span id="tc-duration-vgs">00:00</span></div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-label">Velocidade</span>
+              <select id="speed-select-vgs" class="filter-select" style="margin-top:0;width:auto;"></select>
+            </div>
+          </div>
+        </div>
+        <button class="pill-btn" id="gs-view-boxscore" style="width:100%;">📊 Ver Box Score atual</button>
+        <button class="pill-btn primary" id="gs-generate-boxscore" style="width:100%;">📄 Box Score (PDF)</button>
+        <button class="pill-btn" id="gs-generate-ai-summary" style="width:100%;">🤖 Resumo do jogo (IA)</button>
+      </div>
+
+      <div class="sc-diagram-block">
+        <div class="sc-team-panel" data-team="A">
+          <div class="sc-team-panel-head">
+            <input type="text" class="sc-team-name-input" id="gs-team-a-name" placeholder="Nome da equipa">
+          </div>
+          <div class="gs-team-abbr-row">
+            <input type="text" class="sc-team-abbr-input" id="gs-team-a-abbr" placeholder="ABV" maxlength="3">
+            <input type="color" class="sc-team-color-input" id="gs-team-a-color" title="Cor da equipa">
+            <button class="sc-team-edit-toggle" id="gs-team-a-edit-toggle" title="Editar plantel">✎</button>
+            <button class="sc-team-edit-toggle" id="gs-team-a-fill-example" title="Preencher plantel de exemplo (10 atletas)">🎲</button>
+          </div>
+          <div class="sc-team-edit-list" id="gs-team-a-edit-list" style="display:none;"></div>
+          <div class="gs-lineup">
+            <div class="mini-label">Em campo</div>
+            <div class="gs-oncourt-list" id="gs-oncourt-a"></div>
+            <div class="mini-label" style="margin-top:8px;">Suplentes</div>
+            <div class="sc-team-grid gs-roster-grid" id="gs-bench-a"></div>
+          </div>
+          <button class="pill-btn" id="gs-shotchart-a" style="width:100%;margin-top:6px;">📈 Shot Chart — <span id="gs-shotchart-a-label">Equipa A</span></button>
+        </div>
+
+        <div class="sc-court-col">
+          <div class="gs-start-gate" id="gs-start-gate" style="display:none;"></div>
+          <div id="gs-live-area">
+          <div class="gs-scoreboard" id="gs-scoreboard">
+            <span class="gs-sb-team" id="gs-sb-team-a">A</span>
+            <span class="gs-sb-score" id="gs-sb-score-a">0</span>
+            <span class="gs-sb-sep">—</span>
+            <span class="gs-sb-score" id="gs-sb-score-b">0</span>
+            <span class="gs-sb-team" id="gs-sb-team-b">B</span>
+          </div>
+          <div class="sc-period-toggle" id="gs-period-toggle">
+            <button class="active" data-val="1">1º P</button>
+            <button data-val="2">2º P</button>
+            <button data-val="3">3º P</button>
+            <button data-val="4">4º P</button>
+            <button data-val="OT">Prol.</button>
+          </div>
+          <div class="sc-clock-row" id="gs-clock-row">
+            <button class="pill-btn" id="gs-clock-toggle" title="Barra de espaço: play/pausa">▶</button>
+            <input type="text" id="gs-clock-display" class="filter-select" value="10:00">
+            <button class="pill-btn" id="gs-clock-reset" title="Repor para a duração do período">↺</button>
+            <span class="mini-label">Min/período</span>
+            <input type="number" id="gs-clock-minutes" value="10" min="1" max="20">
+          </div>
+          <div class="sc-big-btn-row" style="margin:6px 0;">
+            <button class="pill-btn" id="gs-close-period" style="flex:1;">⏭ Fechar quarto</button>
+            <button class="pill-btn" id="gs-close-game" style="flex:1;">🏁 Fechar jogo</button>
+          </div>
+
+          <div class="sc-wizard" id="gs-wizard"></div>
+
+          <div class="sc-court-wrap" id="gs-court-wrap">
+            <svg id="gs-court-svg" viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="492" height="462" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <path d="M 191,4 A 59,59 0 0,0 309,4" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <path d="M 33.5,466 L 33.5,367.9 A 221.4,221.4 0 0,1 466.5,367.9 L 466.5,466" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <rect x="169.6" y="275.8" width="160.8" height="190.2" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <rect x="163.6" y="343.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="163.6" y="373.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="163.6" y="403.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="343.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="373.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="403.8" width="6" height="4" fill="#4a5160"/>
+              <path d="M 191,275.8 A 59,59 0 0,0 309,275.8" fill="none" stroke="#4a5160" stroke-width="1.5"/>
+              <path d="M 191,275.8 A 59,59 0 0,1 309,275.8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <path d="M 209,414.3 A 41,41 0 0,1 291,414.3" fill="none" stroke="#4a5160" stroke-width="1.5"/>
+              <line x1="230" y1="422.3" x2="270" y2="422.3" stroke="#4a5160" stroke-width="3"/>
+              <circle cx="250" cy="414.3" r="7.5" fill="none" stroke="#e8832a" stroke-width="2"/>
+              <g id="gs-markers"></g>
+            </svg>
+          </div>
+          <div class="hint-line" id="gs-court-hint">Escolhe uma ação para começar.</div>
+          <div class="sc-legend">
+            <span><i class="sc-dot A made"></i> <span id="gs-legend-a-made">Equipa A — convertido</span></span>
+            <span><i class="sc-dot A missed"></i> <span id="gs-legend-a-missed">Equipa A — falhado</span></span>
+            <span><i class="sc-dot B made"></i> <span id="gs-legend-b-made">Equipa B — convertido</span></span>
+            <span><i class="sc-dot B missed"></i> <span id="gs-legend-b-missed">Equipa B — falhado</span></span>
+          </div>
+          </div>
+        </div>
+
+        <div class="sc-team-panel" data-team="B">
+          <div class="sc-team-panel-head">
+            <input type="text" class="sc-team-name-input" id="gs-team-b-name" placeholder="Nome da equipa">
+          </div>
+          <div class="gs-team-abbr-row">
+            <input type="text" class="sc-team-abbr-input" id="gs-team-b-abbr" placeholder="ABV" maxlength="3">
+            <input type="color" class="sc-team-color-input" id="gs-team-b-color" title="Cor da equipa">
+            <button class="sc-team-edit-toggle" id="gs-team-b-edit-toggle" title="Editar plantel">✎</button>
+            <button class="sc-team-edit-toggle" id="gs-team-b-fill-example" title="Preencher plantel de exemplo (10 atletas)">🎲</button>
+          </div>
+          <div class="sc-team-edit-list" id="gs-team-b-edit-list" style="display:none;"></div>
+          <div class="gs-lineup">
+            <div class="mini-label">Em campo</div>
+            <div class="gs-oncourt-list" id="gs-oncourt-b"></div>
+            <div class="mini-label" style="margin-top:8px;">Suplentes</div>
+            <div class="sc-team-grid gs-roster-grid" id="gs-bench-b"></div>
+          </div>
+          <button class="pill-btn" id="gs-shotchart-b" style="width:100%;margin-top:6px;">📈 Shot Chart — <span id="gs-shotchart-b-label">Equipa B</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-section" id="gs-bottom-events">
+      <div class="resize-handle horizontal" id="gs-bottom-resize-handle" title="Arrasta para ajustar a altura"></div>
+      <div class="bottom-header">
+        <h2>Registo de eventos (<span id="gs-event-count">0</span>)</h2>
+        <button class="pill-btn" id="gs-toggle-events">👁 Ocultar lista</button>
+        <button class="pill-btn" id="gs-clear-events" style="margin-left:auto;">Limpar todos os eventos</button>
+      </div>
+      <div id="gs-event-list-wrap">
+        <div class="gs-event-log" id="gs-event-log"></div>
+      </div>
+    </div>
+</div>

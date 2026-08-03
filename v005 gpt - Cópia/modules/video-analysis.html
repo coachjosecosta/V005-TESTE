@@ -1,0 +1,109 @@
+  <div id="module-video" style="display:none;">
+  <div class="queue-bar" id="queue-bar" style="display:none;">
+    <span id="queue-bar-text">A reproduzir playlist…</span>
+    <button class="pill-btn" id="btn-queue-stop">■ Parar playlist</button>
+  </div>
+
+  <main>
+    <div class="col-video">
+
+      <div class="load-bar">
+        <div class="seg-toggle" id="source-toggle">
+          <button class="active" data-src="local">Ficheiro local</button>
+          <button data-src="youtube">YouTube</button>
+        </div>
+        <input type="file" id="local-file-input" accept="video/*" style="display:none">
+        <button class="pill-btn" id="btn-pick-local">Escolher vídeo…</button>
+        <input type="text" id="yt-url-input" placeholder="Cola aqui o link do YouTube…" style="display:none">
+        <button class="pill-btn primary" id="btn-load-yt" style="display:none">Carregar</button>
+      </div>
+
+      <div class="workspace">
+        <div class="video-col" id="video-col">
+
+          <div class="video-shell" id="video-shell">
+            <video id="local-video" style="display:none" playsinline></video>
+            <div id="yt-player" style="display:none"></div>
+            <div class="video-empty" id="video-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg>
+              <div>Carrega um vídeo local ou cola um link do YouTube para começares</div>
+            </div>
+            <div class="video-popout-msg" id="video-popout-msg" style="display:none;">
+              <div>🗗 Vídeo aberto numa janela separada</div>
+              <button class="pill-btn" id="btn-popout-return">↩ Trazer de volta</button>
+            </div>
+          </div>
+          <div class="resize-handle video-handle" id="video-resize-handle" title="Arrasta para ajustar o tamanho do vídeo"></div>
+
+          <div class="transport">
+            <button class="icon-btn" id="btn-playpause">▶</button>
+            <div class="seekbar" id="seekbar"><div class="fill" id="seek-fill"></div></div>
+            <div class="timecode"><b id="tc-current">00:00</b> / <span id="tc-duration">00:00</span></div>
+            <button class="icon-btn" id="btn-fullscreen" title="Ecrã inteiro">⛶</button>
+            <button class="icon-btn" id="btn-popout" title="Abrir noutra janela">🗗</button>
+          </div>
+
+          <div class="mini-row">
+            <span class="mini-label">Velocidade</span>
+            <select id="speed-select" class="filter-select" style="margin-top:0;width:auto;"></select>
+          </div>
+
+        </div>
+
+        <div class="tags-col">
+          <div class="model-bar">
+            <span class="mini-label">Modelo</span>
+            <select id="model-quick-select" class="model-select-target"></select>
+            <button class="pill-btn" id="model-quick-load">Carregar</button>
+            <button class="pill-btn" id="model-quick-save">Guardar novo…</button>
+            <button class="pill-btn" id="model-quick-delete">Apagar</button>
+            <button class="pill-btn" id="btn-settings2">✎ Editar botões</button>
+          </div>
+          <div class="section-label">Marcar ação
+            <button class="pill-btn" id="btn-edit-tags" style="padding:2px 8px;font-size:11px;">✎ Editar</button>
+          </div>
+          <div id="tag-grid-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-side" id="col-side">
+      <div class="resize-handle" id="sidebar-resize-handle" title="Arrasta para ajustar a largura"></div>
+      <div style="padding:14px 16px;overflow-y:auto;flex:1;">
+        <div class="mini-row" id="sidebar-collapse-row" style="justify-content:flex-end;margin-bottom:10px;">
+          <button class="pill-btn" id="btn-collapse-sidebar" title="Ocultar esta secção">▶</button>
+        </div>
+        <div class="mini-row" data-collapsible style="justify-content:space-between;margin-bottom:4px;">
+          <span class="mini-label">Descritores</span>
+          <button class="pill-btn" id="btn-edit-desc" style="padding:2px 8px;font-size:11px;">✎ Editar</button>
+        </div>
+        <div class="desc-row" id="desc-row" data-collapsible></div>
+        <div class="mini-row" data-collapsible style="justify-content:space-between;margin:14px 0 4px;">
+          <span class="mini-label">Atletas</span>
+          <button class="pill-btn" id="btn-edit-players" style="padding:2px 8px;font-size:11px;">✎ Editar</button>
+        </div>
+        <div class="desc-row" id="player-row" data-collapsible></div>
+      </div>
+    </div>
+  </main>
+  <button class="pill-btn" id="btn-expand-sidebar" style="display:none;position:fixed;right:8px;top:70px;z-index:30;">◀</button>
+
+  <div class="bottom-section" id="bottom-clips">
+    <div class="resize-handle horizontal" id="bottom-resize-handle" title="Arrasta para ajustar a altura"></div>
+    <div class="bottom-header">
+      <h2>Clips desta sessão (<span id="clip-count">0</span>)</h2>
+      <button class="pill-btn" id="btn-toggle-sidebar">👁 Ocultar lista</button>
+      <button class="pill-btn" id="btn-playlist-open">▶ Playlists / Filtro</button>
+      <select class="filter-select" id="filter-select" style="width:auto;margin-top:0;">
+        <option value="">Todas as categorias</option>
+      </select>
+      <button class="pill-btn" id="btn-open-export">🎬 Extrair clips em MP4…</button>
+      <button class="pill-btn" id="btn-clear-session" style="margin-left:auto;">Limpar sessão</button>
+    </div>
+    <div id="clip-list-wrap">
+      <div class="clip-list" id="clip-list">
+        <div class="empty-note">Ainda não tens clips.<br>Carrega um vídeo e começa a marcar ações — cada clip aparece aqui automaticamente.</div>
+      </div>
+    </div>
+  </div>
+  </div>

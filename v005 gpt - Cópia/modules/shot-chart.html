@@ -1,0 +1,164 @@
+  <div id="module-shotchart" style="display:none;">
+    <div class="sc-toolbar">
+      <span class="mini-label">Ficha</span>
+      <select id="sc-session-select" class="filter-select" style="width:auto;margin-top:0;"></select>
+      <button class="pill-btn" id="sc-new-session">+ Nova ficha</button>
+      <button class="pill-btn" id="sc-rename-session">Renomear</button>
+      <button class="pill-btn" id="sc-delete-session">Apagar</button>
+      <button class="pill-btn" id="sc-export-session" style="margin-left:auto;">⭳ Exportar ficha</button>
+    </div>
+
+    <div class="sc-workspace">
+      <div class="sc-video-block">
+        <div class="load-bar" style="margin-bottom:8px;">
+          <div class="seg-toggle" id="source-toggle-vsc">
+            <button class="active" data-src="local">Ficheiro local</button>
+            <button data-src="youtube">YouTube</button>
+          </div>
+          <input type="file" id="local-file-input-vsc" accept="video/*" style="display:none">
+          <button class="pill-btn" id="btn-pick-local-vsc">Escolher vídeo…</button>
+          <input type="text" id="yt-url-input-vsc" placeholder="Cola aqui o link do YouTube…" style="display:none">
+          <button class="pill-btn primary" id="btn-load-yt-vsc" style="display:none">Carregar</button>
+        </div>
+        <div class="sc-video-col" id="sc-video-col">
+          <div class="video-col" id="video-col-vsc">
+            <div class="video-shell" id="video-shell-vsc">
+              <video id="local-video-vsc" style="display:none" playsinline></video>
+              <div id="yt-player-vsc" style="display:none"></div>
+              <div class="video-empty" id="video-empty-vsc">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg>
+                <div>Carrega um vídeo local ou cola um link do YouTube para começares</div>
+              </div>
+            </div>
+            <div class="resize-handle video-handle" id="video-resize-handle-vsc" title="Arrasta para ajustar o tamanho do vídeo"></div>
+            <div class="transport">
+              <button class="icon-btn" id="btn-playpause-vsc">▶</button>
+              <div class="seekbar" id="seekbar-vsc"><div class="fill" id="seek-fill-vsc"></div></div>
+              <div class="timecode"><b id="tc-current-vsc">00:00</b> / <span id="tc-duration-vsc">00:00</span></div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-label">Velocidade</span>
+              <select id="speed-select-vsc" class="filter-select" style="margin-top:0;width:auto;"></select>
+            </div>
+          </div>
+        </div>
+        <button class="pill-btn primary" id="sc-generate-report" style="width:100%;">📄 Relatório estatístico (PDF)</button>
+      </div>
+
+      <div class="sc-diagram-block">
+        <div class="sc-team-panel" data-team="A">
+          <div class="sc-team-panel-head">
+            <input type="text" class="sc-team-name-input" id="sc-team-a-name" placeholder="Equipa A">
+            <input type="color" class="sc-team-color-input" id="sc-team-a-color" title="Cor da equipa">
+            <button class="sc-team-edit-toggle" id="sc-team-a-edit-toggle" title="Editar plantel">✎</button>
+          </div>
+          <div class="sc-team-edit-list" id="sc-team-a-edit-list" style="display:none;"></div>
+          <div class="sc-team-grid" id="sc-team-a-grid"></div>
+        </div>
+
+        <div class="sc-court-col">
+          <div class="sc-period-toggle" id="sc-period-toggle">
+            <button class="active" data-val="1">1º P</button>
+            <button data-val="2">2º P</button>
+            <button data-val="3">3º P</button>
+            <button data-val="4">4º P</button>
+            <button data-val="OT">Prol.</button>
+          </div>
+
+          <div class="sc-wizard" id="sc-wizard"></div>
+
+          <div class="sc-court-wrap" id="sc-court-wrap">
+            <svg id="sc-court-svg" viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="492" height="462" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <!-- Círculo central (metade), r=1.80m -->
+              <path d="M 191,4 A 59,59 0 0,0 309,4" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <!-- Linha de 3 pontos FIBA: reta a 0.9m da lateral, arco r=6.75m -->
+              <path d="M 33.5,466 L 33.5,367.9 A 221.4,221.4 0 0,1 466.5,367.9 L 466.5,466" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <!-- Garrafão retangular 4.9m x 5.8m -->
+              <rect x="169.6" y="275.8" width="160.8" height="190.2" fill="none" stroke="#4a5160" stroke-width="2"/>
+              <rect x="163.6" y="343.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="163.6" y="373.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="163.6" y="403.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="343.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="373.8" width="6" height="4" fill="#4a5160"/>
+              <rect x="330.4" y="403.8" width="6" height="4" fill="#4a5160"/>
+              <!-- Círculo de lance-livre r=1.80m -->
+              <path d="M 191,275.8 A 59,59 0 0,0 309,275.8" fill="none" stroke="#4a5160" stroke-width="1.5"/>
+              <path d="M 191,275.8 A 59,59 0 0,1 309,275.8" fill="none" stroke="#4a5160" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <!-- Semicírculo de não-carga r=1.25m -->
+              <path d="M 209,414.3 A 41,41 0 0,1 291,414.3" fill="none" stroke="#4a5160" stroke-width="1.5"/>
+              <line x1="230" y1="422.3" x2="270" y2="422.3" stroke="#4a5160" stroke-width="3"/>
+              <circle cx="250" cy="414.3" r="7.5" fill="none" stroke="#e8832a" stroke-width="2"/>
+              <g id="sc-markers"></g>
+            </svg>
+          </div>
+          <div class="hint-line" id="sc-court-hint">Passo 1: escolhe se o lançamento foi convertido ou falhado.</div>
+          <div class="sc-legend">
+            <span><i class="sc-dot A made"></i> <span id="sc-legend-a-made">Equipa A — convertido</span></span>
+            <span><i class="sc-dot A missed"></i> <span id="sc-legend-a-missed">Equipa A — falhado</span></span>
+            <span><i class="sc-dot B made"></i> <span id="sc-legend-b-made">Equipa B — convertido</span></span>
+            <span><i class="sc-dot B missed"></i> <span id="sc-legend-b-missed">Equipa B — falhado</span></span>
+          </div>
+        </div>
+
+        <div class="sc-team-panel" data-team="B">
+          <div class="sc-team-panel-head">
+            <input type="text" class="sc-team-name-input" id="sc-team-b-name" placeholder="Equipa B">
+            <input type="color" class="sc-team-color-input" id="sc-team-b-color" title="Cor da equipa">
+            <button class="sc-team-edit-toggle" id="sc-team-b-edit-toggle" title="Editar plantel">✎</button>
+          </div>
+          <div class="sc-team-edit-list" id="sc-team-b-edit-list" style="display:none;"></div>
+          <div class="sc-team-grid" id="sc-team-b-grid"></div>
+        </div>
+      </div>
+
+      <div class="sc-side-col" id="sc-side-col">
+        <div class="resize-handle" id="sc-sidebar-resize-handle" title="Arrasta para ajustar a largura"></div>
+        <div class="sc-side-col-head">
+          <button class="pill-btn" id="sc-side-collapse-btn" title="Ocultar esta coluna">▶</button>
+        </div>
+        <div class="mini-label" style="margin-bottom:6px;">Filtros de visualização</div>
+        <div class="checklist" id="sc-filter-team">
+          <label class="chk"><input type="checkbox" value="A" checked> <span id="sc-filter-a-label">Equipa A</span></label>
+          <label class="chk"><input type="checkbox" value="B" checked> <span id="sc-filter-b-label">Equipa B</span></label>
+        </div>
+        <div class="checklist" id="sc-filter-result" style="margin-top:8px;">
+          <label class="chk"><input type="checkbox" value="made" checked> Convertido</label>
+          <label class="chk"><input type="checkbox" value="missed" checked> Falhado</label>
+        </div>
+        <div class="mini-label" style="margin:14px 0 6px;">Período</div>
+        <div class="checklist" id="sc-filter-period">
+          <label class="chk"><input type="checkbox" value="1" checked> 1º P</label>
+          <label class="chk"><input type="checkbox" value="2" checked> 2º P</label>
+          <label class="chk"><input type="checkbox" value="3" checked> 3º P</label>
+          <label class="chk"><input type="checkbox" value="4" checked> 4º P</label>
+          <label class="chk"><input type="checkbox" value="OT" checked> Prol.</label>
+        </div>
+        <div class="mini-label" style="margin:14px 0 6px;">Atleta</div>
+        <div class="checklist" id="sc-filter-player"></div>
+
+        <div class="sc-stats-toggle" id="sc-stats-toggle">
+          <span class="mini-label" style="margin:0;">Estatísticas (filtro atual)</span>
+          <span class="sc-stats-toggle-ic" id="sc-stats-toggle-ic">▾</span>
+        </div>
+        <div class="sc-stats-resizable" id="sc-stats-resizable" style="display:none;">
+          <div class="sc-stats" id="sc-stats"></div>
+          <div class="resize-handle horizontal" id="sc-stats-resize-handle" style="top:auto;bottom:-4px;" title="Arrasta para ajustar o tamanho"></div>
+        </div>
+
+        <button class="pill-btn" id="sc-clear-shots" style="margin-top:16px;width:100%;">Limpar todos os lançamentos</button>
+      </div>
+      <button class="pill-btn" id="sc-side-expand-btn" title="Mostrar estatísticas">◀</button>
+    </div>
+
+    <div class="bottom-section" id="sc-bottom-events">
+      <div class="resize-handle horizontal" id="sc-bottom-resize-handle" title="Arrasta para ajustar a altura"></div>
+      <div class="bottom-header">
+        <h2>Registo de lançamentos (<span id="sc-shot-count">0</span>)</h2>
+        <button class="pill-btn" id="sc-toggle-events">👁 Ocultar lista</button>
+      </div>
+      <div id="sc-event-list-wrap">
+        <div class="gs-event-log" id="sc-shot-list"></div>
+      </div>
+    </div>
+  </div>
